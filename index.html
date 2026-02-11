@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera — Developer & Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'serif': ['Cormorant Garamond', 'serif'],
+            'sans': ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'dark': '#0A0A0A',
+            'dark-secondary': '#1A1A1A',
+            'dark-tertiary': '#2A2A2A',
+            'accent': '#E5E7EB',
+            'accent-dim': '#9CA3AF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0A0A0A;
+      color: #E5E7EB;
+      font-family: 'Inter', sans-serif;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    #cursor {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(229, 231, 235, 0.3);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, border-color 0.3s ease;
+      mix-blend-mode: difference;
+    }
+
+    #cursor.hover {
+      transform: scale(1.5);
+      border-color: rgba(229, 231, 235, 0.6);
+    }
+
+    /* Gradient Accent */
+    .gradient-text {
+      background: linear-gradient(135deg, #E5E7EB 0%, #9CA3AF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-border {
+      position: relative;
+      background: #1A1A1A;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(229, 231, 235, 0.2), rgba(156, 163, 175, 0.1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* Serif Headers */
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hover Lift */
+    .hover-lift {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Staggered Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: reveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal:nth-child(1) { animation-delay: 0.1s; }
+    .reveal:nth-child(2) { animation-delay: 0.2s; }
+    .reveal:nth-child(3) { animation-delay: 0.3s; }
+    .reveal:nth-child(4) { animation-delay: 0.4s; }
+    .reveal:nth-child(5) { animation-delay: 0.5s; }
+    .reveal:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Timeline Line */
+    .timeline-line {
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(229, 231, 235, 0.2), rgba(229, 231, 235, 0));
+    }
+
+    /* Tech Pills */
+    .tech-pill {
+      background: rgba(229, 231, 235, 0.05);
+      border: 1px solid rgba(229, 231, 235, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .tech-pill:hover {
+      background: rgba(229, 231, 235, 0.1);
+      border-color: rgba(229, 231, 235, 0.2);
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Link Underline Effect */
+    .link-underline {
+      position: relative;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #E5E7EB;
+      transition: width 0.3s ease;
+    }
+
+    .link-underline:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
+      <div class="text-2xl font-serif font-semibold gradient-text">AR</div>
+      <div class="flex items-center gap-8">
+        <a href="#work" class="text-sm font-medium text-accent-dim hover:text-accent transition link-underline">Work</a>
+        <a href="#skills" class="text-sm font-medium text-accent-dim hover:text-accent transition link-underline">Skills</a>
+        <a href="#experience" class="text-sm font-medium text-accent-dim hover:text-accent transition link-underline">Experience</a>
+        <a href="#contact" class="px-5 py-2.5 text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 lg:px-12 pt-24">
+    <div class="max-w-5xl w-full">
+      <div class="reveal">
+        <p class="text-sm font-medium text-accent-dim tracking-wide uppercase mb-4">Developer & Designer</p>
+      </div>
+      <div class="reveal">
+        <h1 class="text-7xl lg:text-9xl font-serif font-semibold mb-6 leading-[0.9]">
+          Alex<br/>Rivera
+        </h1>
+      </div>
+      <div class="reveal">
+        <p class="text-xl lg:text-2xl text-accent-dim font-light max-w-2xl mb-12 leading-relaxed">
+          Crafting digital experiences that blend elegant design with performant engineering. Based in San Francisco.
+        </p>
+      </div>
+      <div class="reveal flex items-center gap-6">
+        <a href="https://github.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline text-sm font-medium">GitHub</a>
+        <a href="https://twitter.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline text-sm font-medium">Twitter</a>
+        <a href="https://linkedin.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline text-sm font-medium">LinkedIn</a>
+        <a href="https://dribbble.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline text-sm font-medium">Dribbble</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="work" class="px-6 lg:px-12 py-32">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20">
+        <p class="text-sm font-medium text-accent-dim tracking-wide uppercase mb-3">Selected Work</p>
+        <h2 class="text-5xl lg:text-7xl font-serif font-semibold gradient-text">Projects</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Project 1 -->
+        <div class="gradient-border hover-lift cursor-pointer">
+          <div class="p-8">
+            <div class="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl mb-6 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=600&fit=crop" alt="Neural Dashboard" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition">
+            </div>
+            <h3 class="text-3xl font-serif font-semibold mb-3">Neural Dashboard</h3>
+            <p class="text-accent-dim mb-6 leading-relaxed">Real-time analytics platform for ML model monitoring with interactive visualizations and predictive insights.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">React</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">D3.js</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Python</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">TensorFlow</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="gradient-border hover-lift cursor-pointer">
+          <div class="p-8">
+            <div class="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl mb-6 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop" alt="Lumina Design System" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition">
+            </div>
+            <h3 class="text-3xl font-serif font-semibold mb-3">Lumina Design System</h3>
+            <p class="text-accent-dim mb-6 leading-relaxed">Comprehensive design system with 120+ components, dark mode support, and accessibility-first approach.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">TypeScript</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Storybook</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Figma</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">CSS-in-JS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="gradient-border hover-lift cursor-pointer">
+          <div class="p-8">
+            <div class="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl mb-6 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" alt="Quantum API" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition">
+            </div>
+            <h3 class="text-3xl font-serif font-semibold mb-3">Quantum API</h3>
+            <p class="text-accent-dim mb-6 leading-relaxed">High-performance GraphQL API serving 10M+ requests/day with real-time subscriptions and intelligent caching.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Node.js</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">GraphQL</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">PostgreSQL</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="gradient-border hover-lift cursor-pointer">
+          <div class="p-8">
+            <div class="aspect-video bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-xl mb-6 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" alt="Motion Studio" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition">
+            </div>
+            <h3 class="text-3xl font-serif font-semibold mb-3">Motion Studio</h3>
+            <p class="text-accent-dim mb-6 leading-relaxed">Browser-based animation tool for creating physics-based motion graphics with timeline editor and export options.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">WebGL</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Canvas API</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">Framer Motion</span>
+              <span class="tech-pill px-3 py-1.5 rounded-full text-xs font-medium">React</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="px-6 lg:px-12 py-32 bg-dark-secondary">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20">
+        <p class="text-sm font-medium text-accent-dim tracking-wide uppercase mb-3">Expertise</p>
+        <h2 class="text-5xl lg:text-7xl font-serif font-semibold gradient-text">Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div>
+          <h3 class="text-2xl font-serif font-semibold mb-6">Frontend</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">React / Next.js</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[95%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">TypeScript</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[90%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Tailwind CSS</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[95%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">WebGL / Three.js</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[75%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-serif font-semibold mb-6">Backend</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Node.js / Express</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[90%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Python / Django</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[85%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">GraphQL</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[80%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">PostgreSQL</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[85%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-serif font-semibold mb-6">Tools & Design</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Figma</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[90%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Git / GitHub</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[95%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">Docker</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[80%]"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-accent-dim">AWS</span>
+              <div class="w-24 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-accent to-accent-dim w-[75%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section id="experience" class="px-6 lg:px-12 py-32">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-20">
+        <p class="text-sm font-medium text-accent-dim tracking-wide uppercase mb-3">Career Path</p>
+        <h2 class="text-5xl lg:text-7xl font-serif font-semibold gradient-text">Experience</h2>
+      </div>
+
+      <div class="relative pl-8">
+        <div class="timeline-line"></div>
+
+        <!-- Experience Item 1 -->
+        <div class="mb-16 relative">
+          <div class="absolute left-[-32px] w-4 h-4 rounded-full bg-accent border-4 border-dark"></div>
+          <div class="gradient-border">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-3">
+                <h3 class="text-2xl font-serif font-semibold">Senior Frontend Engineer</h3>
+                <span class="text-sm text-accent-dim">2022 — Present</span>
+              </div>
+              <p class="text-accent-dim mb-4">Vercel</p>
+              <p class="text-accent-dim leading-relaxed">Leading development of Next.js dashboard components and design system. Shipped features used by 100K+ developers monthly.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 2 -->
+        <div class="mb-16 relative">
+          <div class="absolute left-[-32px] w-4 h-4 rounded-full bg-accent-dim border-4 border-dark"></div>
+          <div class="gradient-border">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-3">
+                <h3 class="text-2xl font-serif font-semibold">Product Designer & Developer</h3>
+                <span class="text-sm text-accent-dim">2020 — 2022</span>
+              </div>
+              <p class="text-accent-dim mb-4">Linear</p>
+              <p class="text-accent-dim leading-relaxed">Designed and built features for issue tracking platform. Contributed to design system and animation library.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 3 -->
+        <div class="mb-16 relative">
+          <div class="absolute left-[-32px] w-4 h-4 rounded-full bg-accent-dim border-4 border-dark"></div>
+          <div class="gradient-border">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-3">
+                <h3 class="text-2xl font-serif font-semibold">Full Stack Developer</h3>
+                <span class="text-sm text-accent-dim">2018 — 2020</span>
+              </div>
+              <p class="text-accent-dim mb-4">Stripe</p>
+              <p class="text-accent-dim leading-relaxed">Built internal tools for payments infrastructure. Worked on API documentation and developer experience.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Item 4 -->
+        <div class="relative">
+          <div class="absolute left-[-32px] w-4 h-4 rounded-full bg-accent-dim border-4 border-dark"></div>
+          <div class="gradient-border">
+            <div class="p-8">
+              <div class="flex items-start justify-between mb-3">
+                <h3 class="text-2xl font-serif font-semibold">Frontend Developer</h3>
+                <span class="text-sm text-accent-dim">2016 — 2018</span>
+              </div>
+              <p class="text-accent-dim mb-4">Airbnb</p>
+              <p class="text-accent-dim leading-relaxed">Developed UI components for booking flow. Improved performance and accessibility across web platform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="px-6 lg:px-12 py-32 bg-dark-secondary">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="mb-12">
+        <p class="text-sm font-medium text-accent-dim tracking-wide uppercase mb-3">Get In Touch</p>
+        <h2 class="text-5xl lg:text-7xl font-serif font-semibold gradient-text mb-6">Let's Work Together</h2>
+        <p class="text-xl text-accent-dim max-w-2xl mx-auto leading-relaxed">
+          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+        </p>
+      </div>
+
+      <div class="gradient-border max-w-md mx-auto">
+        <div class="p-8">
+          <div class="space-y-4 mb-8">
+            <a href="mailto:alex@rivera.design" class="block text-lg text-accent hover:text-white transition link-underline">alex@rivera.design</a>
+            <a href="tel:+14155551234" class="block text-lg text-accent-dim hover:text-accent transition link-underline">+1 (415) 555-1234</a>
+          </div>
+          <div class="flex items-center justify-center gap-6 pt-6 border-t border-white/10">
+            <a href="https://github.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline">GitHub</a>
+            <a href="https://twitter.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline">Twitter</a>
+            <a href="https://linkedin.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline">LinkedIn</a>
+            <a href="https://dribbble.com" target="_blank" class="text-accent-dim hover:text-accent transition link-underline">Dribbble</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="px-6 lg:px-12 py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <p class="text-sm text-accent-dim">&copy; 2024 Alex Rivera. All rights reserved.</p>
+      <p class="text-sm text-accent-dim">Designed & built with care in San Francisco</p>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const hoverElements = document.querySelectorAll('a, button, .hover-lift');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX - 20 + 'px';
+      cursor.style.top = e.clientY - 20 + 'px';
+    });
+
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // Hide cursor on touch devices
+    if ('ontouchstart' in window) {
+      cursor.style.display = 'none';
+      document.body.style.cursor = 'auto';
+    }
+  </script>
+</body>
+</html>
